@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Princess D B. Pamonag</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#ffffff;
+  --surface:#fdf5f5;
+  --card:#ffffff;
+  --border:#e8d0d0;
+  --border2:#d9b8b8;
+  --accent:#cc1111;
+  --accent2:#e02020;
+  --accent3:#ff4444;
+  --text:#1a0505;
+  --muted:#7a5555;
+  --soft:#4a2020;
+  --radius:14px;
+  --font-head:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;overflow-x:hidden}
+
+body::after{
+  content:'';position:fixed;inset:0;
+  background:linear-gradient(135deg,#fff5f5 0%,#ffffff 40%,#fff0f0 70%,#fde8e8 100%);
+  z-index:-2;pointer-events:none;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.3;
+}
+
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(120px);opacity:.18}
+.orb1{width:600px;height:600px;background:#ff3333;top:-200px;right:-100px}
+.orb2{width:380px;height:380px;background:#ffaaaa;bottom:-100px;left:-100px}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--font-head);font-weight:800;font-size:1.3rem;color:var(--accent2);letter-spacing:-.02em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:8rem 4rem 4rem;position:relative;z-index:1;
+}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:6rem;align-items:center;max-width:1200px;margin:0 auto;width:100%}
+.hero-tag{
+  display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent3);border:1px solid var(--accent3);border-radius:100px;
+  padding:.3rem .9rem;margin-bottom:1.5rem;
+}
+.hero-name{
+  font-family:var(--font-head);font-size:clamp(2.8rem,5.5vw,5rem);font-weight:800;
+  line-height:1;letter-spacing:-.04em;margin-bottom:1rem;
+}
+.hero-name span{
+  background:linear-gradient(135deg,#cc1111,#ff4444);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:1.1rem;color:var(--soft);max-width:480px;margin-bottom:2rem;font-weight:300}
+.hero-info{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2.5rem}
+.hero-info-row{display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--muted)}
+.hero-info-row i{color:var(--accent);font-size:.9rem;width:18px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  padding:.8rem 2rem;border-radius:100px;font-family:var(--font-body);font-weight:500;font-size:.9rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent3));color:#fff;border:none;cursor:pointer;text-decoration:none;
+  transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{background:linear-gradient(135deg,#aa0d0d,#cc1111);transform:translateY(-2px)}
+.btn-outline{
+  padding:.8rem 2rem;border-radius:100px;font-family:var(--font-body);font-weight:500;font-size:.9rem;
+  background:transparent;color:var(--text);border:1px solid var(--border2);cursor:pointer;text-decoration:none;
+  transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+.hero-photo-wrap{position:relative;display:flex;justify-content:center}
+.photo-frame{
+  width:300px;height:360px;border-radius:30px 30px 120px 30px;
+  overflow:hidden;position:relative;
+  border:2px solid #e0202033;
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.photo-placeholder{
+  width:100%;height:100%;display:none;align-items:center;justify-content:center;
+  background:#fff5f5;position:relative;overflow:hidden;flex-direction:column;gap:.5rem;
+}
+.placeholder-art{width:120px;height:auto;opacity:.25}
+.photo-badge{
+  position:absolute;bottom:-20px;right:-20px;
+  background:#fff;border:1px solid #e0202033;border-radius:var(--radius);
+  padding:.8rem 1.2rem;display:flex;flex-direction:column;gap:.1rem;
+  backdrop-filter:blur(10px);box-shadow:0 4px 20px #e0202015;
+}
+.badge-num{font-family:var(--font-head);font-size:1.6rem;font-weight:800;color:var(--accent2);line-height:1}
+.badge-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.photo-tag{
+  position:absolute;top:-20px;left:-10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:.75rem;font-weight:600;padding:.4rem .9rem;border-radius:100px;
+}
+
+section{position:relative;z-index:1;padding:6rem 4rem;max-width:1200px;margin:0 auto;width:100%}
+.section-label{
+  font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent3);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;
+}
+.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--accent3)40%,transparent);max-width:80px}
+.section-title{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;letter-spacing:-.03em;margin-bottom:3rem;line-height:1.1}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+
+.skill-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.6rem;transition:border-color .25s,transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 10px 32px #e0202012}
+
+.skill-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
+.skill-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem;
+  flex-shrink:0;
+}
+.skill-card.hw .skill-icon{background:#2d1f6020;color:#9b8fe0}
+.skill-card.net .skill-icon{background:#0f4a3a20;color:#2db88a}
+.skill-card.web .skill-icon{background:#1a3a1820;color:#8ec940}
+.skill-card.gfx .skill-icon{background:#aa111118;color:#cc1111}
+.skill-card.sys .skill-icon{background:#1a2f4a20;color:#5090d0}
+
+.skill-title{font-family:var(--font-head);font-weight:700;font-size:1rem;line-height:1.2}
+
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-tag{
+  font-size:.72rem;padding:.25rem .65rem;border-radius:7px;
+  background:transparent;color:var(--muted);border:1px solid var(--border2);
+  transition:border-color .2s,color .2s;
+}
+.skill-card:hover .skill-tag{border-color:var(--border2);color:var(--soft)}
+
+/* ── WORKS ── */
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+
+.folder-group{margin-bottom:2rem}
+.folder-header{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  background:#fff;border:1px solid var(--border2);border-radius:var(--radius);
+  padding:1rem 1.5rem;cursor:pointer;transition:border-color .2s,background .2s;margin-bottom:0;
+}
+.folder-header:hover{border-color:var(--accent);background:#fff5f5}
+.folder-header.open{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent;background:#fff5f5}
+.folder-header-left{display:flex;align-items:center;gap:1rem}
+.folder-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,#e0202018,#ff444415);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.folder-name{font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--text)}
+.folder-meta{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.folder-chevron{color:var(--muted);font-size:.85rem;transition:transform .3s}
+.folder-header.open .folder-chevron{transform:rotate(180deg)}
+
+.folder-body{
+  border:1px solid var(--border2);border-top:none;
+  border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius);
+  padding:1.5rem;background:#fff9f9;overflow:hidden;
+  max-height:1000px;transition:max-height .4s ease,padding .4s ease,opacity .3s ease;opacity:1;
+}
+.folder-body.collapsed{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
+
+.graphics-tile{
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  background:#fff;border:1px solid var(--border2);border-radius:var(--radius);
+  padding:1.5rem 2rem;cursor:pointer;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.graphics-tile:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px #e0202015}
+.graphics-tile-left{display:flex;align-items:center;gap:1.25rem}
+.graphics-tile-preview{display:flex;gap:6px}
+.graphics-thumb-mini{
+  width:48px;height:48px;border-radius:8px;object-fit:cover;
+  border:1px solid var(--border);background:#f5e8e8;flex-shrink:0;
+}
+.graphics-tile-title{font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.2rem}
+.graphics-tile-sub{font-size:.8rem;color:var(--muted)}
+.graphics-tile-cta{
+  display:flex;align-items:center;gap:.5rem;font-size:.825rem;font-weight:600;color:var(--accent2);
+  background:#e0202012;border:1px solid #e0202030;border-radius:100px;padding:.45rem 1.1rem;
+  white-space:nowrap;flex-shrink:0;transition:background .2s;
+}
+.graphics-tile:hover .graphics-tile-cta{background:#e0202022}
+.graphics-tile-cta i{font-size:.8rem}
+
+.work-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;position:relative;overflow:hidden;cursor:pointer;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+  color:inherit;display:block;
+}
+.work-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,#e0202008 0%,transparent 60%);
+  opacity:0;transition:opacity .25s;
+}
+.work-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 30px #e0202015}
+.work-card:hover::before{opacity:1}
+.work-num{font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--accent);opacity:.18;line-height:1;margin-bottom:.75rem}
+.work-title{font-family:var(--font-head);font-weight:700;font-size:1rem;margin-bottom:.4rem;position:relative}
+.work-desc{font-size:.825rem;color:var(--muted);position:relative}
+.work-arrow{
+  position:absolute;top:1.2rem;right:1.2rem;width:32px;height:32px;border-radius:50%;
+  background:#ffffff08;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--muted);transition:all .2s;
+}
+.work-card:hover .work-arrow{background:var(--accent);color:#fff}
+.work-thumb-wrap{position:relative;overflow:hidden;border-radius:8px;margin-bottom:1rem}
+.work-thumb-wrap img{width:100%;height:120px;object-fit:cover;display:block;transition:transform .35s;background:#1a1a1a}
+.work-card:hover .work-thumb-wrap img{transform:scale(1.06)}
+.work-thumb-zoom{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.45);opacity:0;transition:opacity .25s;color:#fff;font-size:1.3rem;
+}
+.work-card:hover .work-thumb-zoom{opacity:1}
+
+/* ── CERTS ── */
+.certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.cert-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:14px;
+  padding:1.1rem;display:flex;flex-direction:column;gap:.75rem;
+  position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.cert-card:hover{transform:translateY(-3px)}
+.cert-card.cisco{border-left:3px solid #00bceb}
+.cert-card.cisco:hover{box-shadow:0 8px 28px #00bceb18}
+.cert-card.wadhwani{border-left:3px solid var(--accent)}
+.cert-card.wadhwani:hover{box-shadow:0 8px 28px #e0202018}
+.cert-card::after{content:'';position:absolute;top:0;right:0;width:120px;height:120px;border-radius:50%;pointer-events:none;opacity:.07}
+.cert-card.cisco::after{background:radial-gradient(circle,#00bceb,transparent 70%)}
+.cert-card.wadhwani::after{background:radial-gradient(circle,#e02020,transparent 70%)}
+
+.cert-photo-holder{
+  width:100%;height:90px;border-radius:8px;background:#111;border:1px solid #ffffff12;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  position:relative;flex-shrink:0;cursor:pointer;
+}
+.cert-photo-holder img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block;transition:transform .3s}
+.cert-photo-holder:hover img{transform:scale(1.04)}
+.cert-photo-placeholder{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;width:100%;height:100%;
+}
+.cert-photo-placeholder i{font-size:1.4rem;opacity:.2;color:#ffffff}
+.cert-photo-placeholder span{font-size:.65rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.cert-header{display:flex;align-items:center;gap:.65rem}
+.cert-logo-box{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cert-card.cisco .cert-logo-box{background:#00bceb18;color:#00bceb}
+.cert-card.wadhwani .cert-logo-box{background:#e0202018;color:var(--accent2)}
+.cert-issuer-block{display:flex;flex-direction:column;gap:.1rem}
+.cert-issuer{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cert-card.cisco .cert-issuer{color:#00bceb}
+.cert-card.wadhwani .cert-issuer{color:var(--accent2)}
+.cert-date{font-size:.7rem;color:var(--muted)}
+.cert-title{font-family:var(--font-head);font-weight:800;font-size:.95rem;letter-spacing:-.02em;line-height:1.2}
+.cert-desc{font-size:.775rem;color:var(--soft);line-height:1.55}
+.cert-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.cert-tag{font-size:.68rem;padding:.2rem .55rem;border-radius:5px;background:#ffffff08;color:var(--muted);border:1px solid var(--border)}
+.cert-footer{display:flex;align-items:center;justify-content:space-between;padding-top:.6rem;border-top:1px solid var(--border);margin-top:auto}
+.cert-verified{display:flex;align-items:center;gap:.35rem;font-size:.7rem;font-weight:700;border:1px solid;border-radius:100px;padding:.25rem .7rem}
+.cert-card.cisco .cert-verified{color:#00bceb;border-color:#00bceb55}
+.cert-card.wadhwani .cert-verified{color:var(--accent2);border-color:#e0202055}
+.cert-instructor{font-size:.7rem;color:var(--muted)}
+.cert-photo-zoom{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s;color:#fff;font-size:1.3rem;border-radius:10px;
+}
+.cert-photo-holder:hover .cert-photo-zoom{opacity:1}
+
+/* ── CONTACT ── */
+#contact{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;z-index:1}
+.contact-inner{max-width:1200px;margin:0 auto;padding:6rem 4rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.social-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:1rem;margin-top:1.5rem;justify-content:center;width:100%}
+.social-link{
+  display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  text-decoration:none;color:var(--text);transition:all .2s;
+  flex:1;min-width:0;max-width:340px;overflow:hidden;
+}
+.social-link:hover{border-color:var(--accent2);transform:translateY(-3px)}
+.social-link i{font-size:1.1rem;color:var(--accent2);width:20px;flex-shrink:0}
+.social-label{font-size:.9rem;font-weight:500;white-space:nowrap;flex-shrink:0}
+.social-val{
+  font-size:.8rem;color:var(--muted);
+  margin-left:auto;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  min-width:0;
+  padding-left:.5rem;
+}
+
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);position:relative;z-index:1;}
+
+/* ── LIGHTBOX ── */
+.lightbox-overlay{
+  position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;padding:1.5rem;
+}
+.lightbox-overlay.open{opacity:1;visibility:visible}
+.lightbox-box{
+  position:relative;max-width:90vw;max-height:88vh;display:flex;flex-direction:column;
+  border-radius:18px;overflow:hidden;border:1px solid #ffffff18;
+  transform:scale(.93);transition:transform .3s;background:#111;
+}
+.lightbox-overlay.open .lightbox-box{transform:scale(1)}
+.lightbox-img{display:block;max-width:90vw;max-height:78vh;width:auto;height:auto;object-fit:contain}
+.lightbox-footer{
+  padding:.75rem 1.25rem;background:#0d0d0d;border-top:1px solid #ffffff0f;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.lightbox-title{font-family:var(--font-head);font-weight:700;font-size:.95rem;color:#fff}
+.lightbox-desc{font-size:.8rem;color:#888;margin-top:.1rem}
+.lightbox-close{
+  position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;
+  background:rgba(0,0,0,.7);border:1px solid #ffffff22;color:#fff;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s,transform .2s;z-index:10;
+}
+.lightbox-close:hover{background:var(--accent);transform:scale(1.1)}
+
+/* ── GALLERY ── */
+.gallery-overlay{
+  position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.96);
+  display:flex;flex-direction:column;opacity:0;visibility:hidden;
+  transition:opacity .35s,visibility .35s;overflow-y:auto;
+}
+.gallery-overlay.open{opacity:1;visibility:visible}
+.gallery-header{
+  position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 2rem;background:rgba(0,0,0,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid #ffffff10;flex-shrink:0;
+}
+.gallery-header-left{display:flex;align-items:center;gap:.75rem}
+.gallery-header-icon{
+  width:36px;height:36px;border-radius:9px;
+  background:linear-gradient(135deg,#e0202030,#ff444420);
+  display:flex;align-items:center;justify-content:center;color:var(--accent3);font-size:1rem;
+}
+.gallery-header-title{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:#fff;letter-spacing:-.02em}
+.gallery-header-sub{font-size:.75rem;color:#888;margin-top:.05rem}
+.gallery-close{
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid #ffffff20;
+  color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s,transform .2s;
+}
+.gallery-close:hover{background:var(--accent);transform:scale(1.08)}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.25rem;padding:2rem;flex:1;
+}
+.gallery-item{
+  position:relative;border-radius:12px;overflow:hidden;border:1px solid #ffffff10;
+  cursor:pointer;aspect-ratio:4/3;
+  transition:transform .25s,border-color .25s,box-shadow .25s;background:#1a0a0a;
+}
+.gallery-item:hover{transform:translateY(-4px) scale(1.01);border-color:#e0202060;box-shadow:0 12px 40px #e0202030}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item-overlay{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 55%);
+  opacity:0;transition:opacity .25s;display:flex;align-items:flex-end;justify-content:space-between;padding:.9rem 1rem;
+}
+.gallery-item:hover .gallery-item-overlay{opacity:1}
+.gallery-item-name{font-family:var(--font-head);font-weight:700;font-size:.875rem;color:#fff}
+.gallery-item-expand{
+  width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;flex-shrink:0;
+}
+.gallery-item-placeholder{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.6rem;color:#ffffff30;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;
+}
+.gallery-item-placeholder i{font-size:2rem;opacity:.25}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease both}
+.fade-up:nth-child(1){animation-delay:.1s}
+.fade-up:nth-child(2){animation-delay:.2s}
+.fade-up:nth-child(3){animation-delay:.3s}
+.fade-up:nth-child(4){animation-delay:.4s}
+
+@keyframes galleryIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.gallery-item{animation:galleryIn .45s ease both}
+.gallery-item:nth-child(1){animation-delay:.05s}
+.gallery-item:nth-child(2){animation-delay:.1s}
+.gallery-item:nth-child(3){animation-delay:.15s}
+.gallery-item:nth-child(4){animation-delay:.2s}
+.gallery-item:nth-child(5){animation-delay:.25s}
+.gallery-item:nth-child(6){animation-delay:.3s}
+.gallery-item:nth-child(7){animation-delay:.35s}
+
+@media(max-width:900px){
+  nav{padding:1rem 2rem}
+  #hero{padding:7rem 2rem 4rem}
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-photo-wrap{order:-1}
+  section{padding:4rem 2rem}
+  .works-grid{grid-template-columns:1fr 1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.75rem;padding:1rem}
+  .contact-inner{padding:4rem 2rem}
+  .social-links{flex-direction:column;align-items:stretch}
+  .social-link{max-width:100%}
+}
+@media(max-width:600px){
+  .works-grid{grid-template-columns:1fr}
+  .lightbox-img{max-height:60vh}
+  .graphics-tile{flex-wrap:wrap;gap:1rem}
+  .graphics-tile-cta{width:100%;justify-content:center}
+  .social-val{font-size:.72rem}
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="lightbox-box">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
+    <img src="" alt="" class="lightbox-img" id="lightboxImg">
+    <div class="lightbox-footer">
+      <div>
+        <div class="lightbox-title" id="lightboxTitle"></div>
+        <div class="lightbox-desc" id="lightboxDesc"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GRAPHICS GALLERY MODAL -->
+<div class="gallery-overlay" id="galleryOverlay" role="dialog" aria-modal="true" aria-label="Graphics gallery">
+  <div class="gallery-header">
+    <div class="gallery-header-left">
+      <div class="gallery-header-icon"><i class="fa-solid fa-images"></i></div>
+      <div>
+        <div class="gallery-header-title">Graphics &amp; Visual Design</div>
+        <div class="gallery-header-sub">Click any image to enlarge</div>
+      </div>
+    </div>
+    <button class="gallery-close" id="galleryClose" aria-label="Close gallery"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</div>
+
+<nav>
+  <div class="nav-logo">Princess D'</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-inner">
+    <div>
+      <!-- <div class="hero-tag fade-up"><i class="fa-solid fa-circle" style="font-size:.5rem;color:var(--accent3)"></i>&nbsp; Open to opportunities</div> -->
+      <h1 class="hero-name fade-up"><br><span>Princess D B. Pamonag</span></h1>
+      <p class="hero-sub fade-up">IT Student · Web Development · Hardware &amp; Networking</p>
+      <div class="hero-info fade-up" id="about">
+        <div class="hero-info-row"><i class="fa-solid fa-graduation-cap"></i> Bachelor of Science in Information Technology</div>
+        <div class="hero-info-row"><i class="fa-solid fa-school"></i> Davao del Norte State College</div>
+        <div class="hero-info-row"><i class="fa-solid fa-location-dot"></i> Braulio E. Dujali, Davao del Norte, Philippines</div>
+      </div>
+      <div class="hero-btns fade-up">
+        <a href="#works" class="btn-primary"><i class="fa-solid fa-folder-open"></i> View My Works</a>
+        <a href="#contact" class="btn-outline"><i class="fa-solid fa-paper-plane"></i> Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="photo-frame">
+        <img src="photo/profile.png" alt="Princess D B. Pamonag" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="photo-placeholder" style="display:none">
+          <svg class="placeholder-art" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="85" r="78" stroke="#e02020" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.4"/>
+            <ellipse cx="100" cy="72" rx="36" ry="40" fill="#2a0a0a" stroke="#e02020" stroke-width="1.5" opacity="0.9"/>
+            <path d="M64 68 Q70 30 100 28 Q130 30 136 68" fill="#1a0505" stroke="#e02020" stroke-width="1" opacity="0.7"/>
+            <path d="M55 155 Q58 120 100 118 Q142 120 145 155 L148 200 H52 Z" fill="#1a0505" stroke="#e02020" stroke-width="1.5" opacity="0.85"/>
+            <path d="M88 118 L100 136 L112 118" stroke="#ff4444" stroke-width="1.5" fill="none" opacity="0.7"/>
+          </svg>
+          <div style="position:absolute;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#e0202022;border:1.5px solid #e02020;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:.85rem;color:var(--accent2);letter-spacing:-.02em">PD</div>
+        </div>
+      </div>
+      <div class="photo-badge">
+        <span class="badge-num">5+</span>
+        <span class="badge-lbl">Projects Done</span>
+      </div>
+      <div class="photo-tag">✦ Available</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label"><span>Expertise</span></div>
+  <h2 class="section-title">Skills &amp; Competencies</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card hw">
+      <div class="skill-head">
+        <div class="skill-icon"><i class="fa-solid fa-microchip"></i></div>
+        <div class="skill-title">Computer Hardware and Networking</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">PC Assembly</span>
+        <span class="skill-tag">LAN/WAN</span>
+        <span class="skill-tag">Routing &amp; Switching</span>
+        <span class="skill-tag">Crimping</span>
+      </div>
+    </div>
+
+    <div class="skill-card net">
+      <div class="skill-head">
+        <div class="skill-icon"><i class="fa-solid fa-palette"></i></div>
+        <div class="skill-title">Graphics &amp; Visual Design</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Infographics</span>
+        <span class="skill-tag">Typography</span>
+        <span class="skill-tag">Visual Branding</span>
+      </div>
+    </div>
+
+    <div class="skill-card web">
+      <div class="skill-head">
+        <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+        <div class="skill-title">Web Development</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Responsive Design</span>
+      </div>
+    </div>
+
+    <div class="skill-card sys">
+      <div class="skill-head">
+        <div class="skill-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="skill-title">System Analysis &amp; Documentation</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">UML Diagrams</span>
+        <span class="skill-tag">DFD</span>
+        <span class="skill-tag">Use Case</span>
+        <span class="skill-tag">ERD</span>
+        <span class="skill-tag">SDLC</span>
+        <span class="skill-tag">Technical Writing</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-label"><span>Portfolio</span></div>
+  <h2 class="section-title">My Works</h2>
+
+  <!-- FOLDER: Web Applications -->
+  <div class="folder-group">
+    <button class="folder-header open" onclick="toggleFolder(this)">
+      <div class="folder-header-left">
+        <div class="folder-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <div>
+          <div class="folder-name">Web Applications</div>
+          <div class="folder-meta">3 projects</div>
+        </div>
+      </div>
+      <div class="folder-chevron"><i class="fa-solid fa-chevron-down"></i></div>
+    </button>
+    <div class="folder-body">
+      <div class="works-grid">
+
+        <a href="https://bullepin-als-lms.web.app/" target="_blank" rel="noopener" class="work-card">
+          <div class="work-num">01</div>
+          <div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          <div class="work-thumb-wrap">
+            <img src="photo/bullepin.png" alt="Bullepin thumbnail" onerror="this.style.background='#1a0505'">
+            <div class="work-thumb-zoom"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+          <div class="work-title">Bullepin</div>
+          <div class="work-desc">An AI-powered adversarial learning system designed to improve critical thinking and understanding.</div>
+        </a>
+
+        <div class="work-card" data-modal data-img="photo/Sto.png" data-title="Sto. Tomas Health Center" data-desc="A web-based platform for managing patient records, appointments, and health information.">
+          <div class="work-num">02</div>
+          <div class="work-arrow"><i class="fa-solid fa-expand"></i></div>
+          <div class="work-thumb-wrap">
+            <img src="photo/Sto.png" alt="Sto. Tomas Health Center thumbnail" onerror="this.style.background='#1a0505'">
+            <div class="work-thumb-zoom"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="work-title">Sto. Tomas Health Center</div>
+          <div class="work-desc">A web-based platform for managing patient records, appointments, and health information.</div>
+        </div>
+
+        <div class="work-card" data-modal data-img="photo/lib.png" data-title="Library System" data-desc="A full-stack library management system with book cataloging, borrowing, and user management features.">
+          <div class="work-num">03</div>
+          <div class="work-arrow"><i class="fa-solid fa-expand"></i></div>
+          <div class="work-thumb-wrap">
+            <img src="photo/lib.png" alt="Library System thumbnail" onerror="this.style.background='#1a0505'">
+            <div class="work-thumb-zoom"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="work-title">Library System</div>
+          <div class="work-desc">A full-stack library management system with book cataloging, borrowing, and user management features.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOLDER: Web Pages -->
+  <div class="folder-group">
+    <button class="folder-header open" onclick="toggleFolder(this)">
+      <div class="folder-header-left">
+        <div class="folder-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <div>
+          <div class="folder-name">Web Pages</div>
+          <div class="folder-meta">4 projects</div>
+        </div>
+      </div>
+      <div class="folder-chevron"><i class="fa-solid fa-chevron-down"></i></div>
+    </button>
+    <div class="folder-body">
+      <div class="works-grid">
+
+        <div class="work-card" data-modal data-img="photo/ai.png" data-title="Top 10 Most Used AI" data-desc="An informative web page showcasing the top 10 most widely used Artificial Intelligence tools and platforms.">
+          <div class="work-num">04</div>
+          <div class="work-arrow"><i class="fa-solid fa-expand"></i></div>
+          <div class="work-thumb-wrap">
+            <img src="photo/ai.png" alt="Top 10 AI tools thumbnail" onerror="this.style.background='#1a0505'">
+            <div class="work-thumb-zoom"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="work-title">Top 10 Most Used AI</div>
+          <div class="work-desc">An informative web page showcasing the top 10 most widely used Artificial Intelligence tools and platforms.</div>
+        </div>
+
+        <div class="work-card" data-modal data-img="photo/potter.png" data-title="Harry Potter System" data-desc="A themed web page inspired by the Harry Potter universe — characters, spells, and magical lore.">
+          <div class="work-num">05</div>
+          <div class="work-arrow"><i class="fa-solid fa-expand"></i></div>
+          <div class="work-thumb-wrap">
+            <img src="photo/potter.png" alt="Harry Potter System thumbnail" onerror="this.style.background='#1a0505'">
+            <div class="work-thumb-zoom"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="work-title">Harry Potter System</div>
+          <div class="work-desc">A themed web page inspired by the Harry Potter universe — characters, spells, and magical lore.</div>
+        </div>
+
+        <div class="work-card" data-modal data-img="photo/flower.png" data-title="Flower Shop" data-desc="A specialized web page for florists — inventory, order routing, and perishable stock management.">
+          <div class="work-num">06</div>
+          <div class="work-arrow"><i class="fa-solid fa-expand"></i></div>
+          <div class="work-thumb-wrap">
+            <img src="photo/flower.png" alt="Flower Shop thumbnail" onerror="this.style.background='#1a0505'">
+            <div class="work-thumb-zoom"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="work-title">Flower Shop</div>
+          <div class="work-desc">A specialized web page for florists — inventory, order routing, and perishable stock management.</div>
+        </div>
+
+        <div class="work-card" data-modal data-img="photo/cafe.png" data-title="Lover Cafe" data-desc="A web page for a cafe — digital menus, pricing sheets, and bulk ingredient cost calculators.">
+          <div class="work-num">07</div>
+          <div class="work-arrow"><i class="fa-solid fa-expand"></i></div>
+          <div class="work-thumb-wrap">
+            <img src="photo/cafe.png" alt="Lover Cafe thumbnail" onerror="this.style.background='#1a0505'">
+            <div class="work-thumb-zoom"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="work-title">Lover Cafe</div>
+          <div class="work-desc">A web page for a cafe — digital menus, pricing sheets, and bulk ingredient cost calculators.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOLDER: Graphics & Visual Design -->
+  <div class="folder-group">
+    <button class="folder-header open" onclick="toggleFolder(this)">
+      <div class="folder-header-left">
+        <div class="folder-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <div>
+          <div class="folder-name">Graphics &amp; Visual Design</div>
+          <div class="folder-meta">6 designs · Click to view gallery</div>
+        </div>
+      </div>
+      <div class="folder-chevron"><i class="fa-solid fa-chevron-down"></i></div>
+    </button>
+    <div class="folder-body">
+      <div class="graphics-tile" onclick="openGallery()">
+        <div class="graphics-tile-left">
+          <div class="graphics-tile-preview">
+            <img class="graphics-thumb-mini" src="photo/info.png" alt="" onerror="this.style.background='#e8d0d0';this.style.opacity='.5'">
+            <img class="graphics-thumb-mini" src="photo/info1.png" alt="" onerror="this.style.background='#d9b8b8';this.style.opacity='.5'">
+            <img class="graphics-thumb-mini" src="photo/info2.png" alt="" onerror="this.style.background='#e8d0d0';this.style.opacity='.5'">
+          </div>
+          <div>
+            <div class="graphics-tile-title">Graphics &amp; Visual Design</div>
+            <div class="graphics-tile-sub">6 pieces · Posters, layouts, digital art &amp; more</div>
+          </div>
+        </div>
+        <div class="graphics-tile-cta"><i class="fa-solid fa-images"></i> View All Photos</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-label"><span>Credentials</span></div>
+  <h2 class="section-title">Certifications</h2>
+  <div class="certs-grid">
+
+    <div class="cert-card cisco">
+      <div class="cert-photo-holder" data-modal data-img="photo/cisco.png" data-title="CCNA: Introduction to Networks" data-desc="Cisco Networking Academy · Completed May 29, 2025">
+        <img src="photo/cisco.png" alt="Cisco CCNA Certificate" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cert-photo-placeholder" style="display:none"><i class="fa-solid fa-award"></i><span>Certificate Photo</span></div>
+        <div class="cert-photo-zoom"><i class="fa-solid fa-expand"></i></div>
+      </div>
+      <div class="cert-header">
+        <div class="cert-logo-box"><i class="fa-solid fa-table-cells-large"></i></div>
+        <div class="cert-issuer-block">
+          <span class="cert-issuer">Cisco Networking Academy</span>
+          <span class="cert-date">Completed May 29, 2025</span>
+        </div>
+      </div>
+      <div class="cert-title">CCNA: Introduction to Networks</div>
+      <div class="cert-desc">Awarded by Davao Del Norte State College through the Cisco Networking Academy program. Covers essential networking concepts including network protocols, IP addressing, routing, switching, and basic network configuration.</div>
+      <div class="cert-tags">
+        <span class="cert-tag">TCP/IP</span>
+        <span class="cert-tag">Routing &amp; Switching</span>
+        <span class="cert-tag">Network Protocols</span>
+        <span class="cert-tag">Cisco IOS</span>
+      </div>
+      <div class="cert-footer">
+        <span class="cert-verified"><i class="fa-solid fa-check"></i> Verified Certificate</span>
+        <span class="cert-instructor">Instructor: Rosebud Padios</span>
+      </div>
+    </div>
+
+    <div class="cert-card wadhwani">
+      <div class="cert-photo-holder" data-modal data-img="photo/wadhani.png" data-title="Ignite Philippines" data-desc="Wadhwani Foundation · Completed April 30, 2026">
+        <img src="photo/wadhani.png" alt="Wadhwani Ignite Certificate" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cert-photo-placeholder" style="display:none"><i class="fa-solid fa-award"></i><span>Certificate Photo</span></div>
+        <div class="cert-photo-zoom"><i class="fa-solid fa-expand"></i></div>
+      </div>
+      <div class="cert-header">
+        <div class="cert-logo-box"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="cert-issuer-block">
+          <span class="cert-issuer">Wadhwani Foundation</span>
+          <span class="cert-date">Completed April 30, 2026</span>
+        </div>
+      </div>
+      <div class="cert-title">Ignite Philippines</div>
+      <div class="cert-desc">Certificate of Content Completion awarded for fulfilling all coursework and assessments in the Ignite Philippines program. Gained key entrepreneurial skills in ideation, business modeling, and financial planning across 42 hours of training.</div>
+      <div class="cert-tags">
+        <span class="cert-tag">Entrepreneurship</span>
+        <span class="cert-tag">Business Modeling</span>
+        <span class="cert-tag">Financial Planning</span>
+        <span class="cert-tag">42 Hours</span>
+      </div>
+      <div class="cert-footer">
+        <span class="cert-verified"><i class="fa-solid fa-check"></i> Verified Certificate</span>
+        <span class="cert-instructor">Instructor: Jovito Bolacoy Jr.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center"><span>Contact</span></div>
+    <h2 class="section-title" style="margin-bottom:1rem;text-align:center">Let's get in touch</h2>
+    <p style="color:var(--muted);margin-bottom:2rem;max-width:480px;text-align:center">Have a project in mind, a question, or just want to say hello? I'd love to hear from you.</p>
+    <div class="social-links">
+      <a href="mailto:princessdbalmorespamonag@gmail.com" class="social-link">
+        <i class="fa-solid fa-envelope"></i>
+        <span class="social-label">Email</span>
+        <span class="social-val">princessdbalmorespamonag@gmail.com</span>
+      </a>
+      <a href="https://github.com/pamzcessd" target="_blank" rel="noopener" class="social-link">
+        <i class="fa-brands fa-github"></i>
+        <span class="social-label">GitHub</span>
+        <span class="social-val">github.com/pamzcessd</span>
+      </a>
+      <a href="https://facebook.com/princess.pamonag.7" target="_blank" rel="noopener" class="social-link">
+        <i class="fa-brands fa-facebook"></i>
+        <span class="social-label">Facebook</span>
+        <span class="social-val">facebook.com/princess.pamonag.7</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Princess D B. Pamonag &nbsp;·&nbsp; © 2026</p>
+</footer>
+
+<script>
+const GRAPHICS = [
+  { src: 'photo/info.png',  name: 'Graphic Design 1' },
+  { src: 'photo/info1.png', name: 'Graphic Design 2' },
+  { src: 'photo/info2.png', name: 'Graphic Design 3' },
+  { src: 'photo/info3.png', name: 'Graphic Design 4' },
+  { src: 'photo/info4.png', name: 'Graphic Design 5' },
+  { src: 'photo/info5.png', name: 'Graphic Design 6' },
+
+];
+
+function toggleFolder(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  body.classList.toggle('collapsed', isOpen);
+  btn.querySelector('.folder-icon i').className = isOpen ? 'fa-solid fa-folder' : 'fa-solid fa-folder-open';
+}
+
+const overlay = document.getElementById('lightbox');
+const lbImg   = document.getElementById('lightboxImg');
+const lbTitle = document.getElementById('lightboxTitle');
+const lbDesc  = document.getElementById('lightboxDesc');
+const lbClose = document.getElementById('lightboxClose');
+
+function openLightbox(img, title, desc) {
+  lbImg.src = img; lbImg.alt = title;
+  lbTitle.textContent = title;
+  lbDesc.textContent  = desc || '';
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { lbImg.src = ''; }, 300);
+}
+
+document.querySelectorAll('.work-card[data-modal]').forEach(card => {
+  card.addEventListener('click', () => openLightbox(card.dataset.img, card.dataset.title, card.dataset.desc));
+});
+document.querySelectorAll('.cert-photo-holder[data-modal]').forEach(holder => {
+  holder.addEventListener('click', () => openLightbox(holder.dataset.img, holder.dataset.title, holder.dataset.desc));
+});
+lbClose.addEventListener('click', closeLightbox);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeLightbox(); });
+
+const galleryOverlay = document.getElementById('galleryOverlay');
+const galleryGrid    = document.getElementById('galleryGrid');
+const galleryClose   = document.getElementById('galleryClose');
+let galleryBuilt = false;
+
+function buildGallery() {
+  if (galleryBuilt) return;
+  galleryBuilt = true;
+  GRAPHICS.forEach(g => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = `
+      <img src="${g.src}" alt="${g.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="gallery-item-placeholder" style="display:none"><i class="fa-solid fa-image"></i><span>${g.name}</span></div>
+      <div class="gallery-item-overlay">
+        <span class="gallery-item-name">${g.name}</span>
+        <span class="gallery-item-expand"><i class="fa-solid fa-expand"></i></span>
+      </div>`;
+    item.addEventListener('click', () => openLightbox(g.src, g.name, ''));
+    galleryGrid.appendChild(item);
+  });
+}
+function openGallery() {
+  buildGallery();
+  galleryOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeGallery() {
+  galleryOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+galleryClose.addEventListener('click', closeGallery);
+galleryOverlay.addEventListener('click', e => { if (e.target === galleryOverlay) closeGallery(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLightbox(); closeGallery(); }
+});
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animation = 'fadeUp .6s ease both';
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: .15 });
+
+document.querySelectorAll('.skill-card,.work-card,.cert-card,.graphics-tile').forEach(el => {
+  el.style.opacity = '0';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
